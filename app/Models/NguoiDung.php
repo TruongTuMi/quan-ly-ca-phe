@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 
-class NguoiDung extends Model
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+class NguoiDung extends Authenticatable
 {
     protected $table = 'nguoi_dung';
     protected $primaryKey = 'nd_id';
@@ -13,5 +14,19 @@ class NguoiDung extends Model
 
     public function hoaDon(){
         return $this->hasMany(HoaDon::class, 'nd_id', 'nd_id');
+    }
+
+    protected $hidden = ['nd_matkhau'];
+
+    protected $casts = [
+        'nd_matkhau' => 'hashed',
+    ];
+
+    public function getAuthPassword(){
+        return $this->nd_matkhau;
+    }
+
+    public function getAuthPasswordName(){
+        return 'nd_matkhau';
     }
 }
