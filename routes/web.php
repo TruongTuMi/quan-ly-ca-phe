@@ -11,3 +11,7 @@ Route::middleware('auth')->group(function(){
     Route::get('/', fn () => view('trang-chu'));
 });
 
+Route::middleware(['auth', 'vaitro:1'])->group(function(){
+    Route::get('/chi-quan-ly', fn() => 'Chao quan ly');
+});
+
