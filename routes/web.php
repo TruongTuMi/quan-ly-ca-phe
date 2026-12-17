@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DangNhapController;
+use App\Http\Controllers\MonUongController;
+
 
 Route::get('/dang-nhap', [DangNhapController::class, 'hienForm'])->name('login');
 Route::post('/dang-nhap', [DangNhapController::class, 'xuLy']);
@@ -12,6 +14,6 @@ Route::middleware('auth')->group(function(){
 });
 
 Route::middleware(['auth', 'vaitro:1'])->group(function(){
-    Route::get('/chi-quan-ly', fn() => 'Chao quan ly');
+    Route::get('/mon-uong', [MonUongController::class, 'index']);
 });
 

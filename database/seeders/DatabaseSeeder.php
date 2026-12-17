@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\NguoiDung;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\DanhMuc;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,5 +22,10 @@ class DatabaseSeeder extends Seeder
             'nd_hoten' => 'Quan Ly',
             'nd_vaitro' => 1,
         ]);
+
+        $cafe = DanhMuc::create(['dm_ten' => 'Cà phê']);
+        DanhMuc::create(['dm_ten' => 'Trà']);
+        $cafe->monUong()->create(['mon_ten' => 'Bạc xỉu', 'mon_gia' => 25000]);
+        $cafe->monUong()->create(['mon_ten' => 'Cà phê đen', 'mon_gia' => 20000]);
     }
 }
