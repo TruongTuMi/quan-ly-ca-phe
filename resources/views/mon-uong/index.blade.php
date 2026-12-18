@@ -3,7 +3,10 @@
 @section('tieude', 'Món Uống')
 
 @section('noidung')
-    <h1 class="h4 mb-3">Món uống</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Món uống</h1>
+        <a href="/mon-uong/them" class="btn btn-primary">Thêm món</a>
+    </div>
     <table class="table table-bordered align-middle">
         <thead>
             <tr><th>Mã</th><th>Tên món</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th></tr>
