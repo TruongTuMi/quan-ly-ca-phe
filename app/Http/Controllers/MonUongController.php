@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DanhMuc;
 use Illuminate\Http\Request;
 use App\Models\MonUong;
 
@@ -13,4 +14,20 @@ class MonUongController extends Controller
         return view('mon-uong.index', compact('dsMon'));
     }
     
+    public function hienFormThem(){
+        $dsDanhMuc = DanhMuc::where('dm_trangthai', 1)->get();
+
+        return view('mon-uong.them', compact('dsDanhMuc'));
+    }
+
+    public function luu(Request $request){
+        $dulieu = $request->validate([
+            'dm_id'   => ['required', 'exists:danh_muc,dm_id'],
+            'mon_ten' => ['required', 'string', 'max:150'],
+            'mon_gia' => ['required', 'integer', 'min:0'],
+        ]);
+
+        MonUong::create($dulieu);
+        return redirect('/mon-uong')->with('thanhcong', 'Đã thêm món ' . $dulieu['mon_ten'] . '.');
+    }
 }

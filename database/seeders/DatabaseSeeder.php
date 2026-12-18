@@ -26,6 +26,6 @@ class DatabaseSeeder extends Seeder
         $cafe = DanhMuc::create(['dm_ten' => 'Cà phê']);
         DanhMuc::create(['dm_ten' => 'Trà']);
         $cafe->monUong()->create(['mon_ten' => 'Bạc xỉu', 'mon_gia' => 25000]);
-        $cafe->monUong()->create(['mon_ten' => 'Cà phê đen', 'mon_gia' => 20000]);
+        $cafe->monUong()->create(['mon_ten' => 'Cà phê đen', 'mon_gia' => 20000]);  
     }
 }
