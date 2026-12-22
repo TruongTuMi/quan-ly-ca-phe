@@ -17,5 +17,6 @@ Route::middleware(['auth', 'vaitro:1'])->group(function(){
     Route::get('/mon-uong', [MonUongController::class, 'index']);
     Route::get('/mon-uong/them', [MonUongController::class, 'hienFormThem']);
     Route::post('/mon-uong', [MonUongController::class, 'luu']);
+    Route::post('/mon-uong/{mon}/doi-trang-thai', [MonUongController::class, 'doiTrangThai']);
 });
 

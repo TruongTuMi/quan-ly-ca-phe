@@ -30,4 +30,15 @@ class MonUongController extends Controller
         MonUong::create($dulieu);
         return redirect('/mon-uong')->with('thanhcong', 'Đã thêm món ' . $dulieu['mon_ten'] . '.');
     }
+
+    public function doiTrangThai(MonUong $mon){
+        $mon->update([
+            'mon_trangthai' => $mon->mon_trangthai === 1 ? 0 : 1,
+        ]);
+
+        $trangthai = $mon->mon_trangthai === 1 ? 'hiện' : 'ẩn';
+
+        return redirect('/mon-uong')->with('thanhcong', 'Đã ' . $trangthai . ' món ' . $mon->mon_ten . '.');
+    }
+
 }

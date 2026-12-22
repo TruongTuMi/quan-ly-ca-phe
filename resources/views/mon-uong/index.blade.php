@@ -9,7 +9,7 @@
     </div>
     <table class="table table-bordered align-middle">
         <thead>
-            <tr><th>Mã</th><th>Tên món</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th></tr>
+            <tr><th>Mã</th><th>Tên món</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th><th>Thao tác</th></tr>
         </thead>
         <tbody>
             @foreach ($dsMon as $mon)
@@ -19,6 +19,14 @@
                     <td>{{ $mon->danhMuc->dm_ten }}</td>
                     <td>{{ number_format($mon->mon_gia, 0, ',', '.') }}đ</td>
                     <td>{{ $mon->mon_trangthai === 1 ? 'Đang bán' : 'Ẩn' }}</td>
+                    <td>
+                        <form method="POST" action="/mon-uong/{{ $mon->mon_id }}/doi-trang-thai">
+                            @csrf
+                            <button class="btn btn-sm {{ $mon->mon_trangthai === 1 ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                {{ $mon->mon_trangthai === 1 ? 'Ẩn' : 'Hiện' }}
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
