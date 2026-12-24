@@ -6,6 +6,7 @@ use App\Models\NguoiDung;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\DanhMuc;
+use App\Models\Ban;
 
 class DatabaseSeeder extends Seeder
 {
@@ -27,5 +28,9 @@ class DatabaseSeeder extends Seeder
         DanhMuc::create(['dm_ten' => 'Trà']);
         $cafe->monUong()->create(['mon_ten' => 'Bạc xỉu', 'mon_gia' => 25000]);
         $cafe->monUong()->create(['mon_ten' => 'Cà phê đen', 'mon_gia' => 20000]);  
+
+        for($i = 1; $i <= 6; $i++){
+            Ban::create(['ban_ten' => 'Bàn ' . $i]);
+        }
     }
 }

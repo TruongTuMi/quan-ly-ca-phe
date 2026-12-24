@@ -3,7 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DangNhapController;
 use App\Http\Controllers\MonUongController;
-
+use App\Http\Controllers\BanHangController;
+use App\Http\Controllers\HoaDonController;
 
 Route::get('/dang-nhap', [DangNhapController::class, 'hienForm'])->name('login');
 Route::post('/dang-nhap', [DangNhapController::class, 'xuLy']);
@@ -11,6 +12,11 @@ Route::post('/dang-xuat', [DangNhapController::class, 'dangXuat']);
 
 Route::middleware('auth')->group(function(){
     Route::get('/', fn () => view('trang-chu'));
+    Route::get('/ban', [BanHangController::class, 'index']);
+    Route::post('/ban/{ban}/mo', [BanHangController::class, 'moBan']);
+    Route::get('/hoa-don/{hoaDon}', [HoaDonController::class, 'xem']);
+    Route::post('/hoa-don/{hoaDon}/them-mon', [HoaDonController::class, 'themMon']);
+    Route::post('/hoa-don/{hoaDon}/thanh-toan', [HoaDonController::class, 'thanhToan']);
 });
 
 Route::middleware(['auth', 'vaitro:1'])->group(function(){
