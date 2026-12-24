@@ -10,6 +10,7 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
     <a class="navbar-brand" href="/">Quán cà phê</a>
     <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/ban">Bán hàng</a></li>
         @if ((int) auth()->user()->nd_vaitro === 1)
             <li class="nav-item"><a class="nav-link" href="/mon-uong">Món uống</a></li>
             <li class="nav-item"><a class="nav-link" href="/doanh-thu">Doanh thu</a></li>
