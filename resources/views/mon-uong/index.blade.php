@@ -20,7 +20,8 @@
                     <td>{{ number_format($mon->mon_gia, 0, ',', '.') }}đ</td>
                     <td>{{ $mon->mon_trangthai === 1 ? 'Đang bán' : 'Ẩn' }}</td>
                     <td>
-                        <form method="POST" action="/mon-uong/{{ $mon->mon_id }}/doi-trang-thai">
+                        <a href="/mon-uong/{{ $mon->mon_id }}/sua" class="btn btn-sm btn-outline-primary">Sửa</a>
+                        <form class="d-inline" method="POST" action="/mon-uong/{{ $mon->mon_id }}/doi-trang-thai">
                             @csrf
                             <button class="btn btn-sm {{ $mon->mon_trangthai === 1 ? 'btn-outline-danger' : 'btn-outline-success' }}">
                                 {{ $mon->mon_trangthai === 1 ? 'Ẩn' : 'Hiện' }}

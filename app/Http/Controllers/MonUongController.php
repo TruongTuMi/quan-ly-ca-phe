@@ -31,6 +31,23 @@ class MonUongController extends Controller
         return redirect('/mon-uong')->with('thanhcong', 'Đã thêm món ' . $dulieu['mon_ten'] . '.');
     }
 
+    public function hienFormSua(MonUong $mon){
+        $dsDanhMuc = DanhMuc::where('dm_trangthai', 1)->orWhere('dm_id', $mon->dm_id)->get();
+
+        return view('mon-uong.sua', compact('mon', 'dsDanhMuc'));
+    }
+
+    public function capNhat(Request $request, MonUong $mon){
+        $dulieu = $request->validate([
+            'dm_id'   => ['required', 'exists:danh_muc,dm_id'],
+            'mon_ten' => ['required', 'string', 'max:150'],
+            'mon_gia' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $mon->update($dulieu);
+        return redirect('/mon-uong')->with('thanhcong', 'Đã cập nhật món ' . $mon->mon_ten . '.');
+    }
+
     public function doiTrangThai(MonUong $mon){
         $mon->update([
             'mon_trangthai' => $mon->mon_trangthai === 1 ? 0 : 1,
