@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\HoaDon;
 use App\Models\MonUong;
+use App\Models\ChiTietHoaDon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -47,9 +48,40 @@ class HoaDonController extends Controller
         return redirect('/hoa-don/' . $hoaDon->hd_id);
     }
 
+    public function xoaMon(HoaDon $hoaDon, ChiTietHoaDon $chiTiet){
+        if($hoaDon->hd_trangthai !== 0){
+            return back()->withErrors('Hóa đơn đã thanh toán, không thể xóa món');
+        }
+        // Dòng cần xóa phải thuộc đúng hóa đơn này
+        abort_if($chiTiet->hd_id !== $hoaDon->hd_id, 404);
+
+        DB::transaction(function() use($hoaDon, $chiTiet){
+            $chiTiet->delete();
+            $hoaDon->update([
+                'hd_tongtien' => $hoaDon->chiTietHoaDon()->sum(DB::raw('cthd_soluong * cthd_dongia')),
+            ]);
+        });
+        return redirect('/hoa-don/' . $hoaDon->hd_id);
+    }
+
+    public function huy(HoaDon $hoaDon){
+        if($hoaDon->hd_trangthai !== 0 || $hoaDon->chiTietHoaDon()->exists()){
+            return back()->withErrors('Chỉ hủy được hóa đơn chưa thanh toán và chưa có món');
+        }
+
+        DB::transaction(function() use($hoaDon){
+            $hoaDon->ban->update(['ban_trangthai' => 0]);
+            $hoaDon->delete();
+        });
+        return redirect('/ban')->with('thanhcong', 'Đã hủy bàn.');
+    }
+
     public function thanhToan(HoaDon $hoaDon){
         if($hoaDon->hd_trangthai !== 0){
             return back()->withErrors('Hóa đơn đã thanh toán rồi');
+        }
+        if(! $hoaDon->chiTietHoaDon()->exists()){
+            return back()->withErrors('Hóa đơn chưa có món, không thể thanh toán');
         }
 
         DB::transaction(function () use($hoaDon){

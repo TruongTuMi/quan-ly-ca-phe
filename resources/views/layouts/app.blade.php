@@ -12,6 +12,7 @@
     <ul class="navbar-nav me-auto">
         @if ((int) auth()->user()->nd_vaitro === 1)
             <li class="nav-item"><a class="nav-link" href="/mon-uong">Món uống</a></li>
+            <li class="nav-item"><a class="nav-link" href="/doanh-thu">Doanh thu</a></li>
         @endif
     </ul>
     <span class="navbar-text me-3">{{ auth()->user()->nd_hoten }}</span>

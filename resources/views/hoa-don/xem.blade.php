@@ -33,7 +33,7 @@
 
     <table class="table table-bordered">
         <thead>
-            <tr><th>Món</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th><th>Ghi chú</th></tr>
+            <tr><th>Món</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th><th>Ghi chú</th><th></th></tr>
         </thead>
         <tbody>
             @foreach ($hoaDon->chiTietHoaDon as $ct)
@@ -43,6 +43,14 @@
                     <td>{{ number_format($ct->cthd_dongia, 0, ',', '.') }}đ</td>
                     <td>{{ number_format($ct->cthd_soluong * $ct->cthd_dongia, 0, ',', '.') }}đ</td>
                     <td>{{ $ct->cthd_ghichu }}</td>
+                    <td>
+                        @if ($hoaDon->hd_trangthai === 0)
+                            <form method="POST" action="/hoa-don/{{ $hoaDon->hd_id }}/xoa-mon/{{ $ct->cthd_id }}">
+                                @csrf
+                                <button class="btn btn-outline-danger btn-sm">Xóa</button>
+                            </form>
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </tbody>
@@ -50,13 +58,18 @@
 
     <p class="h5">Tổng tiền: {{ number_format($hoaDon->hd_tongtien, 0, ',', '.') }}đ</p>
 
-    @if ($hoaDon->hd_trangthai === 0)
+    @if ($hoaDon->hd_trangthai !== 0)
+        <div class="alert alert-success">Đã thanh toán</div>
+    @elseif ($hoaDon->chiTietHoaDon->isEmpty())
+        <form method="POST" action="/hoa-don/{{ $hoaDon->hd_id }}/huy">
+            @csrf
+            <button class="btn btn-outline-secondary">Hủy bàn</button>
+        </form>
+    @else
         <form method="POST" action="/hoa-don/{{ $hoaDon->hd_id }}/thanh-toan">
             @csrf
             <button class="btn btn-success">Thanh toán</button>
         </form>
-    @else
-        <div class="alert alert-success">Đã thanh toán</div>
     @endif
 
     <a href="/ban" class="btn btn-link px-6">Quay lại sơ đồ bàn</a>
